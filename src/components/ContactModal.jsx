@@ -185,6 +185,9 @@ export default function ContactModal({ isOpen, onClose, t }) {
               </div>
 
               <div className="sh-modal-footer">
+                <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+                  {statusKey ? t(statusKey) : ''}
+                </span>
                 <button type="submit" className="sh-submit-pill" disabled={isBusy}>
                   <span>{statusKey ? t(statusKey) : t('chatSend')}</span>
                   <div className="sh-circle-icon">
