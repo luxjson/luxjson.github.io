@@ -19,6 +19,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Require a clean dependency audit
+        run: npm audit --audit-level=low
       - run: npm run lint
       - run: npm test
       - run: npm run build
