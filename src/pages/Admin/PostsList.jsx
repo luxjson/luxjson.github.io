@@ -20,7 +20,7 @@ export default function PostsList() {
     const controller = new AbortController();
     let active = true;
 
-    api.get('/blog/posts?publishedOnly=false&limit=100', { signal: controller.signal })
+    api.get('/blog/posts?publishedOnly=false&limit=50', { signal: controller.signal })
       .then((response) => {
         if (active) setPosts(Array.isArray(response.data?.posts) ? response.data.posts : []);
       })
