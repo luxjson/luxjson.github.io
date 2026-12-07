@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -11,6 +11,12 @@ const FOCUSABLE_SELECTOR = [
 ].join(',');
 
 export default function useDialogAccessibility({ isOpen, dialogRef, onClose }) {
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!isOpen || typeof document === 'undefined') return undefined;
 
@@ -28,7 +34,7 @@ export default function useDialogAccessibility({ isOpen, dialogRef, onClose }) {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current?.();
         return;
       }
 
@@ -58,5 +64,5 @@ export default function useDialogAccessibility({ isOpen, dialogRef, onClose }) {
         previouslyFocused.focus();
       }
     };
-  }, [isOpen, dialogRef, onClose]);
+  }, [isOpen, dialogRef]);
 }
