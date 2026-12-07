@@ -2,7 +2,7 @@ name: Frontend verification
 
 on:
   push:
-    branches: [main, chore/update-instagram-handle-20261028, audit/site-flow-hardening-20261029]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
