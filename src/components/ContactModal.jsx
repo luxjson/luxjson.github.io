@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, RefreshCw } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import useDialogAccessibility from '../hooks/useDialogAccessibility';
 
 const iconBase = { strokeWidth: 2.5, 'aria-hidden': true };
 
@@ -21,6 +22,8 @@ const EMAILJS_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '-7mi-fOFqFgasG8q
  */
 export default function ContactModal({ isOpen, onClose, t }) {
   const form = useRef();
+  const dialogRef = useRef(null);
+  useDialogAccessibility({ isOpen, dialogRef, onClose });
   const [statusKey, setStatusKey] = useState('');
   const timeoutRef = useRef(null);
   const sendingRef = useRef(false);
@@ -79,6 +82,8 @@ export default function ContactModal({ isOpen, onClose, t }) {
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
             className="sh-chat-modal"
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={t('chatTitle')}
