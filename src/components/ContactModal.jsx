@@ -5,43 +5,75 @@ import emailjs from '@emailjs/browser';
 import useDialogAccessibility from '../hooks/useDialogAccessibility';
 
 const iconBase = { strokeWidth: 2.5, 'aria-hidden': true };
+const REQUEST_TIMEOUT_MS = 15000;
 
-// ⚠️ Mova estas credenciais para variáveis de ambiente (.env):
-// VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY
+// The EmailJS public key is intended for browser use. Keep the service/template
+// configurable at build time so deployments can rotate them without code edits.
 const EMAILJS_SERVICE = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_2agyezv';
 const EMAILJS_TEMPLATE = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_keoux04';
 const EMAILJS_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '-7mi-fOFqFgasG8qS';
 
-/**
- * Modal de contato compartilhado por luxjson, Blog e BlogPost.
- * Antes havia 3 cópias idênticas com ícones diferentes.
- *
- * Props:
- *  - isOpen / onClose
- *  - t / language
- */
 export default function ContactModal({ isOpen, onClose, t }) {
   const form = useRef();
   const dialogRef = useRef(null);
   useDialogAccessibility({ isOpen, dialogRef, onClose });
+
   const [statusKey, setStatusKey] = useState('');
   const timeoutRef = useRef(null);
+  const requestTimeoutRef = useRef(null);
+  const requestIdRef = useRef(0);
   const sendingRef = useRef(false);
 
   useEffect(() => () => {
+    requestIdRef.current += 1;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
   }, []);
 
-  const sendEmail = (e) => {
-    e.preventDefault();
-    if (sendingRef.current || !form.current) return;
-    sendingRef.current = true;
+  useEffect(() => {
+    if (isOpen) return;
+
+    // Closing the modal invalidates any pending UI completion. EmailJS does not
+    // expose request cancellation, but a late response must not overwrite state.
+    requestIdRef.current += 1;
+    sendingRef.current = false;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+    timeoutRef.current = null;
+    requestTimeoutRef.current = null;
+    setStatusKey('');
+  }, [isOpen]);
+
+  const sendEmail = (event) => {
+    event.preventDefault();
+    if (sendingRef.current || !form.current) return;
+
+    sendingRef.current = true;
+    const requestId = ++requestIdRef.current;
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+    timeoutRef.current = null;
     setStatusKey('chatSending');
+
+    requestTimeoutRef.current = setTimeout(() => {
+      if (requestIdRef.current !== requestId) return;
+
+      requestIdRef.current += 1;
+      requestTimeoutRef.current = null;
+      sendingRef.current = false;
+      setStatusKey('chatError');
+      timeoutRef.current = setTimeout(() => {
+        setStatusKey('');
+        timeoutRef.current = null;
+      }, 3000);
+    }, REQUEST_TIMEOUT_MS);
 
     emailjs
       .sendForm(EMAILJS_SERVICE, EMAILJS_TEMPLATE, form.current, EMAILJS_KEY)
       .then(() => {
+        if (requestIdRef.current !== requestId) return;
+        if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+        requestTimeoutRef.current = null;
         sendingRef.current = false;
         setStatusKey('chatSent');
         timeoutRef.current = setTimeout(() => {
@@ -52,6 +84,9 @@ export default function ContactModal({ isOpen, onClose, t }) {
         }, 2000);
       })
       .catch(() => {
+        if (requestIdRef.current !== requestId) return;
+        if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+        requestTimeoutRef.current = null;
         sendingRef.current = false;
         setStatusKey('chatError');
         timeoutRef.current = setTimeout(() => {
@@ -74,6 +109,7 @@ export default function ContactModal({ isOpen, onClose, t }) {
             exit={{ opacity: 0 }}
             onClick={onClose}
             className="sh-modal-overlay"
+            aria-hidden="true"
           />
           <motion.div
             key="modal"
