@@ -178,7 +178,12 @@ export default function Luxjson() {
                     onClick={() => setSelectedProject(repo)}
                     role="button"
                     tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && setSelectedProject(repo)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setSelectedProject(repo);
+                      }
+                    }}
                     aria-label={`Ver detalhes: ${repo.name}`}
                     style={{ cursor: 'pointer' }}
                   >
