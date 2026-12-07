@@ -33,7 +33,7 @@ export default function ContactModal({ isOpen, onClose, t }) {
     onClose();
   };
 
-  useDialogAccessibility({ isOpen, dialogRef, onClose });
+  useDialogAccessibility({ isOpen, dialogRef, onClose: closeModal });
 
   useEffect(() => () => {
     requestIdRef.current += 1;
