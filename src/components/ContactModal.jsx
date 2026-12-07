@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, RefreshCw } from 'lucide-react';
 import emailjs from '@emailjs/browser';
@@ -16,7 +16,18 @@ const EMAILJS_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '-7mi-fOFqFgasG8q
 export default function ContactModal({ isOpen, onClose, t }) {
   const form = useRef();
   const dialogRef = useRef(null);
-  useDialogAccessibility({ isOpen, dialogRef, onClose });
+  const closeModal = useCallback(() => {
+    requestIdRef.current += 1;
+    sendingRef.current = false;
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+    timeoutRef.current = null;
+    requestTimeoutRef.current = null;
+    setStatusKey('');
+    onClose();
+  }, [onClose]);
+
+  useDialogAccessibility({ isOpen, dialogRef, onClose: closeModal });
 
   const [statusKey, setStatusKey] = useState('');
   const timeoutRef = useRef(null);
@@ -33,15 +44,14 @@ export default function ContactModal({ isOpen, onClose, t }) {
   useEffect(() => {
     if (isOpen) return;
 
-    // Closing the modal invalidates any pending UI completion. EmailJS does not
-    // expose request cancellation, but a late response must not overwrite state.
+    // Cleanup only: all user-facing close actions go through closeModal so the
+    // request and visible status are reset before the parent closes the dialog.
     requestIdRef.current += 1;
     sendingRef.current = false;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
     timeoutRef.current = null;
     requestTimeoutRef.current = null;
-    setStatusKey('');
   }, [isOpen]);
 
   const sendEmail = (event) => {
@@ -77,8 +87,7 @@ export default function ContactModal({ isOpen, onClose, t }) {
         sendingRef.current = false;
         setStatusKey('chatSent');
         timeoutRef.current = setTimeout(() => {
-          onClose();
-          setStatusKey('');
+          closeModal();
           form.current?.reset();
           timeoutRef.current = null;
         }, 2000);
@@ -107,7 +116,7 @@ export default function ContactModal({ isOpen, onClose, t }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
+            onClick={closeModal}
             className="sh-modal-overlay"
             aria-hidden="true"
           />
@@ -126,7 +135,7 @@ export default function ContactModal({ isOpen, onClose, t }) {
           >
             <div className="sh-modal-header">
               <h2>{t('chatTitle')}</h2>
-              <button onClick={onClose} className="sh-close-btn" aria-label={t('close')}>
+              <button onClick={closeModal} className="sh-close-btn" aria-label={t('close')}>
                 <X {...iconBase} size={22} />
               </button>
             </div>
