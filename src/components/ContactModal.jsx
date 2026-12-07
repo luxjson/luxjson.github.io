@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, RefreshCw } from 'lucide-react';
 import emailjs from '@emailjs/browser';
@@ -22,7 +22,7 @@ export default function ContactModal({ isOpen, onClose, t }) {
   const requestIdRef = useRef(0);
   const sendingRef = useRef(false);
 
-  const closeModal = useCallback(() => {
+  const closeModal = () => {
     requestIdRef.current += 1;
     sendingRef.current = false;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -31,7 +31,7 @@ export default function ContactModal({ isOpen, onClose, t }) {
     requestTimeoutRef.current = null;
     setStatusKey('');
     onClose();
-  }, [onClose]);
+  };
 
   useDialogAccessibility({ isOpen, dialogRef, onClose });
 
