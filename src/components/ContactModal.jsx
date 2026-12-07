@@ -16,6 +16,12 @@ const EMAILJS_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '-7mi-fOFqFgasG8q
 export default function ContactModal({ isOpen, onClose, t }) {
   const form = useRef();
   const dialogRef = useRef(null);
+  const [statusKey, setStatusKey] = useState('');
+  const timeoutRef = useRef(null);
+  const requestTimeoutRef = useRef(null);
+  const requestIdRef = useRef(0);
+  const sendingRef = useRef(false);
+
   const closeModal = useCallback(() => {
     requestIdRef.current += 1;
     sendingRef.current = false;
@@ -27,13 +33,7 @@ export default function ContactModal({ isOpen, onClose, t }) {
     onClose();
   }, [onClose]);
 
-  useDialogAccessibility({ isOpen, dialogRef, onClose: closeModal });
-
-  const [statusKey, setStatusKey] = useState('');
-  const timeoutRef = useRef(null);
-  const requestTimeoutRef = useRef(null);
-  const requestIdRef = useRef(0);
-  const sendingRef = useRef(false);
+  useDialogAccessibility({ isOpen, dialogRef, onClose });
 
   useEffect(() => () => {
     requestIdRef.current += 1;
