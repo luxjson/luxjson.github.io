@@ -184,7 +184,7 @@ export default function Luxjson() {
                         setSelectedProject(repo);
                       }
                     }}
-                    aria-label={`Ver detalhes: ${repo.name}`}
+                    aria-label={`${t('clickToSeeDetails')}: ${repo.name}`}
                     style={{ cursor: 'pointer' }}
                   >
                     <div className="sh-project-card-inner">
