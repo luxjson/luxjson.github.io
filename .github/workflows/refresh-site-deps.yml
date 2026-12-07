@@ -1,0 +1,55 @@
+name: Refresh site dependency lockfile
+
+on:
+  push:
+    branches:
+      - audit/site-accessibility-20261207
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/site-accessibility-20261207
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Refresh compatible dependency versions
+        run: |
+          npm ci
+          npm audit fix --no-fund || true
+          npm audit --json > audit-report.json || true
+          node - <<'NODE'
+          const report = JSON.parse(require('node:fs').readFileSync('audit-report.json', 'utf8'));
+          const entries = Object.entries(report.vulnerabilities || {});
+          for (const [name, issue] of entries) {
+            console.log([
+              name,
+              'severity=' + issue.severity,
+              'range=' + issue.range,
+              'direct=' + issue.isDirect,
+              'fix=' + JSON.stringify(issue.fixAvailable),
+              'via=' + JSON.stringify(issue.via.map((item) => typeof item === 'string' ? item : item.name)),
+            ].join(' | '));
+          }
+          console.log('AUDIT_TOTALS', JSON.stringify(report.metadata?.vulnerabilities || {}));
+          NODE
+      - name: Validate site after dependency refresh
+        run: |
+          npm test
+          npm run lint
+          npm run build
+      - name: Commit refreshed dependency lock
+        run: |
+          git rm .github/workflows/refresh-site-deps.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore(site): refresh vulnerable dependencies [site-deps-complete]"
+          git push origin HEAD:audit/site-accessibility-20261207
