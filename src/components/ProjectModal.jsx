@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
@@ -13,6 +14,7 @@ import {
 import { getLanguageColor } from '../utils/languageColors';
 import renderMixedText from '../utils/renderMixedText';
 import { safeExternalUrl } from '../utils/safeExternalUrl';
+import useDialogAccessibility from '../hooks/useDialogAccessibility';
 
 const iconBase = { strokeWidth: 2.5, 'aria-hidden': true };
 
@@ -27,6 +29,8 @@ const iconBase = { strokeWidth: 2.5, 'aria-hidden': true };
  *  - language
  */
 export default function ProjectModal({ project, onClose, t, language }) {
+  const dialogRef = useRef(null);
+  useDialogAccessibility({ isOpen: Boolean(project), dialogRef, onClose });
   const repositoryUrl = safeExternalUrl(project?.html_url);
   const homepageUrl = safeExternalUrl(project?.homepage);
   const formatDate = (dateStr) =>
@@ -49,6 +53,8 @@ export default function ProjectModal({ project, onClose, t, language }) {
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
             className="sh-project-modal"
+            ref={dialogRef}
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
