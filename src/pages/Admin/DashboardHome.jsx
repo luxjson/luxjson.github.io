@@ -6,17 +6,17 @@ import useCursor from '../../hooks/useCursor';
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
 };
 const itemVariants = {
-  hidden: { y: 16, opacity: 0 },
+  hidden: { y: 20, opacity: 0 },
   visible: { y: 0, opacity: 1 },
 };
 
 const STAT_CONFIG = [
-  { key: 'published', label: 'Posts publicados', icon: BookOpen, description: 'Disponíveis no blog' },
-  { key: 'views', label: 'Visualizações', icon: Eye, description: 'Acessos contabilizados' },
-  { key: 'posts', label: 'Total de posts', icon: FileText, description: 'Publicações e rascunhos' },
+  { key: 'published', label: 'Posts Publicados', icon: BookOpen },
+  { key: 'views', label: 'Visualizações', icon: Eye },
+  { key: 'posts', label: 'Total de Posts', icon: FileText },
 ];
 
 export default function DashboardHome() {
@@ -47,7 +47,7 @@ export default function DashboardHome() {
       })
       .catch((error) => {
         if (!active || error?.code === 'ERR_CANCELED') return;
-        console.error('Erro ao carregar dados da dashboard:', error);
+        console.error('Erro ao carregar dados:', error);
         setLoadError(true);
       })
       .finally(() => {
@@ -60,28 +60,22 @@ export default function DashboardHome() {
     };
   }, [api, retryKey]);
 
-  if (loading) return <div className="sh-loading" role="status">Carregando...</div>;
+  if (loading) return <div className="sh-loading">Carregando...</div>;
 
   if (loadError) {
     return (
-      <motion.section
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="sh-dashboard-error"
-        role="alert"
-      >
-        <span className="fix">Não foi possível carregar</span>
-        <h2>Os dados da dashboard não estão disponíveis.</h2>
-        <p>Verifique a conexão e tente novamente. Nenhuma métrica foi substituída por valores fictícios.</p>
+      <div className="sh-empty-state" role="alert">
+        <FileText size={28} strokeWidth={2} aria-hidden="true" />
+        <p>Não foi possível carregar os dados da dashboard.</p>
         <button
           type="button"
-          className="sh-btn-primary"
+          className="sh-modal-btn-secondary"
           onClick={() => setRetryKey((value) => value + 1)}
         >
           <RefreshCw size={16} aria-hidden="true" />
           Tentar novamente
         </button>
-      </motion.section>
+      </div>
     );
   }
 
@@ -92,40 +86,25 @@ export default function DashboardHome() {
       animate="visible"
       className="sh-dashboard-home"
     >
-      <motion.header variants={itemVariants} className="sh-dashboard-heading">
-        <span className="sh-dashboard-eyebrow fix">PAINEL DE CONTROLE</span>
-        <h2>Visão geral</h2>
-        <p>Acompanhe o desempenho e as publicações do seu blog.</p>
-      </motion.header>
-
-      <motion.section variants={itemVariants} className="sh-dashboard-stats" aria-label="Estatísticas do blog">
-        {STAT_CONFIG.map(({ key, label, icon: Icon, description }) => (
+      <motion.div variants={itemVariants} className="sh-dashboard-stats">
+        {STAT_CONFIG.map(({ key, label, icon: Icon }) => (
           <article key={key} className="sh-stat-card">
-            <div className="sh-stat-card-top">
-              <span className="sh-stat-icon"><Icon size={21} strokeWidth={2} aria-hidden="true" /></span>
-              <span className="sh-stat-caption fix">{label}</span>
-            </div>
-            <h3>{Number(stats?.[key] ?? 0).toLocaleString('pt-BR')}</h3>
-            <p>{description}</p>
+            <Icon size={24} strokeWidth={2} style={{ marginBottom: 8, opacity: 0.7 }} />
+            <h3 className="fix">{Number(stats?.[key] ?? 0).toLocaleString('pt-BR')}</h3>
+            <p>{label}</p>
           </article>
         ))}
-      </motion.section>
+      </motion.div>
 
       <motion.section variants={itemVariants} className="sh-recent-posts">
-        <div className="sh-dashboard-section-heading">
-          <div>
-            <span className="fix">CONTEÚDO</span>
-            <h2>Posts recentes</h2>
-          </div>
-          <span className="sh-dashboard-count">{recentPosts.length} {recentPosts.length === 1 ? 'post' : 'posts'}</span>
-        </div>
+        <h2>Posts Recentes</h2>
         {recentPosts.length === 0 ? (
-          <div className="sh-dashboard-empty">
-            <FileText size={24} aria-hidden="true" />
+          <div className="sh-empty-state">
+            <FileText size={28} strokeWidth={2} aria-hidden="true" />
             <p>Nenhum post encontrado.</p>
           </div>
         ) : (
-          <div className="sh-table-wrapper">
+          <div className="sh-table-wrapper" style={{ marginTop: 20 }}>
             <table className="sh-table">
               <thead>
                 <tr>
@@ -142,9 +121,9 @@ export default function DashboardHome() {
                       key={post.id}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ duration: 0.25 }}
+                      transition={{ duration: 0.3 }}
                     >
-                      <td className="sh-dashboard-post-title">{post.title}</td>
+                      <td>{post.title}</td>
                       <td>
                         <span className={`sh-status-badge ${post.published ? 'published' : 'draft'}`}>
                           {post.published ? 'Publicado' : 'Rascunho'}
