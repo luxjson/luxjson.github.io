@@ -33,9 +33,6 @@ export default function DashboardHome() {
     const controller = new AbortController();
     let active = true;
 
-    setLoading(true);
-    setLoadError(false);
-
     Promise.all([
       api.get('/blog/stats', { signal: controller.signal }),
       api.get('/blog/posts?limit=5&publishedOnly=false', { signal: controller.signal }),
@@ -84,7 +81,11 @@ export default function DashboardHome() {
         <button
           type="button"
           className="sh-modal-btn-secondary"
-          onClick={() => setRetryKey((value) => value + 1)}
+          onClick={() => {
+            setLoading(true);
+            setLoadError(false);
+            setRetryKey((value) => value + 1);
+          }}
         >
           <RefreshCw size={16} aria-hidden="true" />
           Tentar novamente
