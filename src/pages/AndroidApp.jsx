@@ -86,9 +86,6 @@ export default function AndroidApp() {
     const controller = new AbortController();
     let active = true;
 
-    setLoading(true);
-    setLoadError(false);
-
     fetch(API_BASE_URL + '/community/posts?limit=3&offset=0', {
       method: 'GET',
       headers: { Accept: 'application/json' },
@@ -237,7 +234,11 @@ export default function AndroidApp() {
                   <button
                     type="button"
                     className="sh-modal-btn-primary sh-banner-btn sh-android-retry"
-                    onClick={() => setRetryKey((value) => value + 1)}
+                    onClick={() => {
+                      setLoading(true);
+                      setLoadError(false);
+                      setRetryKey((value) => value + 1);
+                    }}
                   >
                     {t('androidCommunityRetry')}
                   </button>

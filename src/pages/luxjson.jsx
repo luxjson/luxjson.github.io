@@ -7,7 +7,6 @@ import {
   Eye,
   Star,
   GitFork,
-  Download,
   ArrowRight,
 } from 'lucide-react';
 

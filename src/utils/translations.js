@@ -8,7 +8,6 @@ export const translations = {
     headerWork: 'TRABALHO',
     headerAbout: 'SOBRE',
     headerBlog: 'BLOG',
-    headerApp: 'APP',
     headerApp: 'APLICATIVO',
     headerChat: 'FALE COMIGO',
     themeToggle: 'Alternar tema',
@@ -84,7 +83,7 @@ export const translations = {
     // App banner
     appBannerTitle: 'Baixe o aplicativo luxjson',
     appBannerDesc: 'Baixe a versão mais recente do aplicativo luxjson para dispositivos móveis.',
-    appBannerBtn: 'Baixar Última Versão',
+    appBannerBtn: 'Conhecer o aplicativo',
 
     // Cards
     clickToSeeDetails: 'Clique para ver detalhes',
@@ -128,6 +127,7 @@ export const translations = {
     headerWork: 'WORK',
     headerAbout: 'ABOUT',
     headerBlog: 'BLOG',
+    headerApp: 'APP',
     headerChat: "LET'S CHAT",
     themeToggle: 'Toggle theme',
     languageToggle: 'Toggle language',
@@ -202,7 +202,7 @@ export const translations = {
     // App banner
     appBannerTitle: 'Get luxjson App',
     appBannerDesc: 'Download the latest version of luxjson app for mobile devices.',
-    appBannerBtn: 'Download Latest',
+    appBannerBtn: 'Explore the app',
 
     // Cards
     clickToSeeDetails: 'Click to see details',
