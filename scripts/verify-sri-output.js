@@ -8,7 +8,8 @@ const html = await readFile(resolve(distRoot, 'index.html'), 'utf8');
 const tags = [...html.matchAll(/<(script|link)\b[^>]*>/gi)].map(([tag]) => tag);
 
 function getAttribute(tag, name) {
-  return tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*(["\\'])(.*?)\\\\1', 'i'))?.[2] ?? null;
+  const pattern = new RegExp(String.raw`\b${name}\s*=\s*(["'])(.*?)\1`, 'i');
+  return tag.match(pattern)?.[2] ?? null;
 }
 
 const resources = tags.flatMap((tag) => {
