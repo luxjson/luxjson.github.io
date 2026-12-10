@@ -5,6 +5,14 @@
 export const translations = {
   pt: {
     // Header / Nav
+    // Login
+    loginSubtitle: 'Acesse o painel de administração.',
+    loginUsername: 'USUÁRIO',
+    loginPassword: 'SENHA',
+    loginSubmitting: 'ACESSANDO...',
+    loginSubmit: 'ENTRAR',
+    loginBackHome: 'VOLTAR AO SITE',
+    loginFailed: 'Não foi possível entrar. Tente novamente.',
     headerWork: 'TRABALHO',
     headerAbout: 'SOBRE',
     headerBlog: 'BLOG',
@@ -96,6 +104,14 @@ export const translations = {
 
   en: {
     // Header / Nav
+    // Login
+    loginSubtitle: 'Sign in to your dashboard.',
+    loginUsername: 'USERNAME',
+    loginPassword: 'PASSWORD',
+    loginSubmitting: 'SIGNING IN...',
+    loginSubmit: 'SIGN IN',
+    loginBackHome: 'BACK TO WEBSITE',
+    loginFailed: 'Unable to sign in. Please try again.',
     headerWork: 'WORK',
     headerAbout: 'ABOUT',
     headerBlog: 'BLOG',
