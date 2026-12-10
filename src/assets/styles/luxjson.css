@@ -1415,10 +1415,13 @@
 html {
   scroll-behavior: smooth;
 }
-.fundo-escuro ::selection,
-[style*="background-color: var(--text-primary)"] ::selection {
-  background-color: #fff;
-  color: var(--text-primary);
+/* Keep selected text legible in both themes, including nested styled elements. */
+.sohub-root ::selection,
+.sohub-root *::selection,
+.sohub-root ::-moz-selection,
+.sohub-root *::-moz-selection {
+  background-color: var(--close-btn);
+  color: var(--close-btn-text);
 }
 @media (hover: none) and (pointer: coarse) {
   .custom-cursor {
