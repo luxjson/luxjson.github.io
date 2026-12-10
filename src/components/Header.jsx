@@ -13,6 +13,7 @@ export default function Header({
   onChatOpen,
   homeLink = 'link',
   showWorkLink = true,
+  showAppLink = true,
 }) {
   const navigate = useNavigate();
 
@@ -100,6 +101,7 @@ export default function Header({
             )}
 
             <Link to="/blog">{t('headerBlog')}</Link>
+            {showAppLink && <Link to="/android">{t('headerApp')}</Link>}
 
             <button
               onClick={onChatOpen}

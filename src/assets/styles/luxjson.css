@@ -1567,3 +1567,57 @@ html {
     font-size: 18px;
   }
 }
+
+/* Android application page: reuse the portfolio's existing surface, type and spacing tokens. */
+.sh-android-feature {
+  min-height: 230px;
+}
+.sh-android-feature-icon {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+.sh-community-preview-card .sh-project-card-content {
+  min-height: 210px;
+}
+.sh-community-preview-content {
+  color: var(--text-primary);
+  font-family: 'fix', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sh-community-preview-author {
+  color: var(--text-primary);
+  font-family: 'fix-bold', sans-serif;
+  font-size: 13px;
+}
+.sh-community-preview-date {
+  color: var(--text-secondary);
+  font-family: 'fix', sans-serif;
+  font-size: 11px;
+}
+.sh-android-inline-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+.sh-android-retry {
+  margin-top: 18px;
+}
+@media (max-width: 768px) {
+  .sh-android-feature {
+    min-height: 0;
+  }
+  .sh-community-preview-card .sh-project-card-content {
+    min-height: 0;
+  }
+}
