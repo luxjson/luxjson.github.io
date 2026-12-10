@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Atom,
@@ -7,6 +6,7 @@ import {
   Eye,
   Star,
   GitFork,
+  Download,
   ArrowRight,
 } from 'lucide-react';
 
@@ -283,9 +283,14 @@ export default function Luxjson() {
             <div className="sh-banner-content">
               <h2 className="sh-banner-title">{t('appBannerTitle')}</h2>
               <p className="sh-banner-desc">{t('appBannerDesc')}</p>
-              <Link to="/android" className="sh-modal-btn-primary sh-banner-btn">
-                <ArrowRight {...iconBase} size={18} /> {t('appBannerBtn')}
-              </Link>
+              <a
+                href="https://github.com/luxjson/luxjson-app/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sh-modal-btn-primary sh-banner-btn"
+              >
+                <Download {...iconBase} size={18} /> {t('appBannerBtn')}
+              </a>
             </div>
           </div>
         </section>

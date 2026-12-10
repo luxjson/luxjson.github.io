@@ -1,6 +1,5 @@
 import { Routes, Route } from "react-router-dom";
 import Luxjson from "../pages/luxjson";
-import AndroidApp from "../pages/AndroidApp";
 import Insomnia from "../pages/insomnia";
 import NotFound from "../pages/NotFound";
 import Login from "../pages/Login";
@@ -16,7 +15,6 @@ export default function Rotas() {
   return (
     <Routes>
       <Route path="/" element={<Luxjson />} />
-      <Route path="/android" element={<AndroidApp />} />
       <Route path="/insomnia" element={<Insomnia />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPost />} />

@@ -5,10 +5,16 @@
 export const translations = {
   pt: {
     // Header / Nav
+    // Login
+    loginUsername: 'USUÁRIO',
+    loginPassword: 'SENHA',
+    loginSubmitting: 'ACESSANDO...',
+    loginSubmit: 'ENTRAR',
+    loginBackHome: 'VOLTAR AO SITE',
+    loginFailed: 'Não foi possível entrar. Tente novamente.',
     headerWork: 'TRABALHO',
     headerAbout: 'SOBRE',
     headerBlog: 'BLOG',
-    headerApp: 'APLICATIVO',
     headerChat: 'FALE COMIGO',
     themeToggle: 'Alternar tema',
     languageToggle: 'Alternar idioma',
@@ -83,7 +89,7 @@ export const translations = {
     // App banner
     appBannerTitle: 'Baixe o aplicativo luxjson',
     appBannerDesc: 'Baixe a versão mais recente do aplicativo luxjson para dispositivos móveis.',
-    appBannerBtn: 'Conhecer o aplicativo',
+    appBannerBtn: 'Baixar Última Versão',
 
     // Cards
     clickToSeeDetails: 'Clique para ver detalhes',
@@ -93,41 +99,20 @@ export const translations = {
     repositories: 'repositórios',
     followers: 'seguidores',
 
-    // Android application page
-    androidTag: 'APLICATIVO ANDROID',
-    androidTitle: 'luxjson no Android',
-    androidSubtitle: 'Projetos, blog e comunidade em um só lugar, com uma experiência nativa.',
-    androidDownload: 'ACOMPANHAR NO GITHUB',
-    androidFeaturesTitle: 'FEITO PARA A EXPERIÊNCIA MÓVEL',
-    androidFeaturesDesc: 'Acesse o ecossistema luxjson em uma interface nativa, mantendo os mesmos serviços e a identidade visual.',
-    androidFeatureNative: 'Experiência nativa',
-    androidFeatureNativeDesc: 'Desenvolvido em Kotlin e Jetpack Compose, com navegação adaptável a diferentes tamanhos de tela.',
-    androidFeatureCommunity: 'Comunidade',
-    androidFeatureCommunityDesc: 'Acompanhe publicações, curta, denuncie e participe com sua conta.',
-    androidFeatureProjects: 'Projetos e blog',
-    androidFeatureProjectsDesc: 'Explore projetos do GitHub e leia as publicações do blog.',
-    androidFeaturePersonalize: 'Personalização',
-    androidFeaturePersonalizeDesc: 'Ajuste tema, cores, densidade, idioma e opções de movimento.',
-    androidFeatureUpdates: 'Atualizações',
-    androidFeatureUpdatesDesc: 'Confira novas versões e valide o pacote antes de iniciar a instalação.',
-    androidCommunityTitle: 'A COMUNIDADE, AO VIVO',
-    androidCommunityDesc: 'As três publicações mais recentes, carregadas diretamente da comunidade.',
-    androidCommunityEmpty: 'Ainda não há publicações na comunidade.',
-    androidCommunityError: 'Não foi possível carregar a comunidade agora.',
-    androidCommunityRetry: 'Tentar novamente',
-    androidCommunityAuthor: 'Membro da comunidade',
-    androidLikes: 'curtidas',
-    androidDownloadTitle: 'APLICATIVO ANDROID EM VALIDAÇÃO',
-    androidDownloadDesc: 'A versão nativa está em validação. Acompanhe o progresso e as próximas versões no repositório oficial.',
-    androidDownloadLatest: 'ABRIR REPOSITÓRIO',
   },
 
   en: {
     // Header / Nav
+    // Login
+    loginUsername: 'USERNAME',
+    loginPassword: 'PASSWORD',
+    loginSubmitting: 'SIGNING IN...',
+    loginSubmit: 'SIGN IN',
+    loginBackHome: 'BACK TO WEBSITE',
+    loginFailed: 'Unable to sign in. Please try again.',
     headerWork: 'WORK',
     headerAbout: 'ABOUT',
     headerBlog: 'BLOG',
-    headerApp: 'APP',
     headerChat: "LET'S CHAT",
     themeToggle: 'Toggle theme',
     languageToggle: 'Toggle language',
@@ -202,7 +187,7 @@ export const translations = {
     // App banner
     appBannerTitle: 'Get luxjson App',
     appBannerDesc: 'Download the latest version of luxjson app for mobile devices.',
-    appBannerBtn: 'Explore the app',
+    appBannerBtn: 'Download Latest',
 
     // Cards
     clickToSeeDetails: 'Click to see details',
@@ -212,33 +197,6 @@ export const translations = {
     repositories: 'repositories',
     followers: 'followers',
 
-    // Android application page
-    androidTag: 'ANDROID APPLICATION',
-    androidTitle: 'luxjson on Android',
-    androidSubtitle: 'Projects, blog and community in one place, in a native mobile experience.',
-    androidDownload: 'FOLLOW ON GITHUB',
-    androidFeaturesTitle: 'BUILT FOR THE MOBILE EXPERIENCE',
-    androidFeaturesDesc: 'Access the luxjson ecosystem through a native interface while keeping the same services and visual identity.',
-    androidFeatureNative: 'Native experience',
-    androidFeatureNativeDesc: 'Built with Kotlin and Jetpack Compose, with navigation that adapts to different screen sizes.',
-    androidFeatureCommunity: 'Community',
-    androidFeatureCommunityDesc: 'Follow posts, like, report and participate with your account.',
-    androidFeatureProjects: 'Projects and blog',
-    androidFeatureProjectsDesc: 'Explore GitHub projects and read blog publications.',
-    androidFeaturePersonalize: 'Personalization',
-    androidFeaturePersonalizeDesc: 'Adjust theme, colors, density, language and motion options.',
-    androidFeatureUpdates: 'Updates',
-    androidFeatureUpdatesDesc: 'Check for new versions and validate the package before starting installation.',
-    androidCommunityTitle: 'THE COMMUNITY, LIVE',
-    androidCommunityDesc: 'The three newest posts, loaded directly from the community.',
-    androidCommunityEmpty: 'There are no community posts yet.',
-    androidCommunityError: 'The community could not be loaded right now.',
-    androidCommunityRetry: 'Try again',
-    androidCommunityAuthor: 'Community member',
-    androidLikes: 'likes',
-    androidDownloadTitle: 'ANDROID APP UNDER VALIDATION',
-    androidDownloadDesc: 'The native version is still being validated. Follow progress and upcoming releases in the official repository.',
-    androidDownloadLatest: 'OPEN REPOSITORY',
   },
 };
 

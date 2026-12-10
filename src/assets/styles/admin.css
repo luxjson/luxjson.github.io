@@ -1,27 +1,17 @@
 :root {
-  --bg-primary: #101116;
-  --bg-card: #ffffff;
-  --bg-button: #2a3038;
-  --text-primary: #004cff;
-  --text-secondary: #b9c3ff;
-  --close-btn: #0f2fbc;
-  --close-btn-text: #fff;
-  --border-color: #2a3448;
-  --shadow: rgba(255,255,255,0.05);
-  --footer-bg-text: #1b224d;
-  --sh-bg-primary: #101116;
-  --sh-bg-secondary: #1c1e24;
-  --sh-border: #2a3448;
-  --sh-accent: #004cff;
-  --sh-text-primary: #ffffff;
-  --sh-text-secondary: #b9c3ff;
+  --sh-bg-primary: var(--bg-primary, #101116);
+  --sh-bg-secondary: var(--bg-card-2, #1c1e24);
+  --sh-border: var(--border-color, #2a3448);
+  --sh-accent: var(--text-primary, #3366ff);
+  --sh-text-primary: var(--text-primary, #ffffff);
+  --sh-text-secondary: var(--text-secondary, #b9c3ff);
   --sh-danger: #ff4d4d;
   --sh-success: #22c55e;
   --sh-warning: #f59e0b;
   --sh-info: #3b82f6;
   --sh-radius: 12px;
-  --sh-radius-lg: 20px;
-  --sh-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  --sh-radius-lg: 24px;
+  --sh-shadow: var(--shadow, rgba(0, 0, 0, 0.32));
 }
 
 @font-face {
