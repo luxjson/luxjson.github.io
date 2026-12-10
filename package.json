@@ -10,7 +10,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "test": "node --test",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "verify:sri": "node scripts/verify-sri-output.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
