@@ -1,14 +1,4 @@
 :root {
-  --bg-primary: #101116;
-  --bg-card: #ffffff;
-  --bg-button: #2a3038;
-  --text-primary: #004cff;
-  --text-secondary: #b9c3ff;
-  --close-btn: #0f2fbc;
-  --close-btn-text: #fff;
-  --border-color: #2a3448;
-  --shadow: rgba(255,255,255,0.05);
-  --footer-bg-text: #1b224d;
   --sh-bg-primary: var(--bg-primary, #101116);
   --sh-bg-secondary: var(--bg-card-2, #1c1e24);
   --sh-border: var(--border-color, #2a3448);
