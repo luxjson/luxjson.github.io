@@ -97,7 +97,7 @@ export default function Luxjson() {
   }, []);
 
   return (
-    <div className="sohub-root selection:bg-black selection:text-white">
+    <div className="sohub-root">
       <Header
         theme={theme}
         toggleTheme={toggleTheme}
