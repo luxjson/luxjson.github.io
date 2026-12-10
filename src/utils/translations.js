@@ -6,7 +6,6 @@ export const translations = {
   pt: {
     // Header / Nav
     // Login
-    loginSubtitle: 'Acesse o painel de administração.',
     loginUsername: 'USUÁRIO',
     loginPassword: 'SENHA',
     loginSubmitting: 'ACESSANDO...',
@@ -105,7 +104,6 @@ export const translations = {
   en: {
     // Header / Nav
     // Login
-    loginSubtitle: 'Sign in to your dashboard.',
     loginUsername: 'USERNAME',
     loginPassword: 'PASSWORD',
     loginSubmitting: 'SIGNING IN...',
