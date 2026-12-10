@@ -1,14 +1,4 @@
 :root {
-  --bg-primary: #ffffff;
-  --bg-card: #eaf1fc;
-  --bg-button: #1e232c;
-  --text-primary: #0127c1;
-  --text-secondary: #526797;
-  --close-btn: #0127c1;
-  --close-btn-text: #ffffff;
-  --border-color: #c5ddf7;
-  --shadow: rgba(0, 24, 96, 0.08);
-  --footer-bg-text: #70a5ff;
   --sh-bg-primary: #ffffff;
   --sh-bg-secondary: #f5f8ff;
   --sh-border: #c5ddf7;
@@ -25,16 +15,6 @@
 }
 
 [data-theme='dark'] {
-  --bg-primary: #101116;
-  --bg-card: #1c1e24;
-  --bg-button: #2a3038;
-  --text-primary: #ffffff;
-  --text-secondary: #b9c3ff;
-  --close-btn: #3366ff;
-  --close-btn-text: #ffffff;
-  --border-color: #2a3448;
-  --shadow: rgba(0, 0, 0, 0.32);
-  --footer-bg-text: #1b224d;
   --sh-bg-primary: #101116;
   --sh-bg-secondary: #1c1e24;
   --sh-border: #2a3448;
@@ -59,7 +39,8 @@
   src: url('../fonts/Poppins-Medium.ttf') format('truetype');
 }
 
-* {
+.sh-login-page *,
+.sh-admin-layout * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -70,14 +51,16 @@
 
 html { scroll-behavior: smooth; }
 
-body {
+.sh-login-page,
+.sh-admin-layout {
   background-color: var(--sh-bg-primary);
   color: var(--sh-text-primary);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-::selection {
+.sh-login-page ::selection,
+.sh-admin-layout ::selection {
   background: var(--sh-accent);
   color: var(--sh-text-primary);
 }
@@ -1328,4 +1311,8 @@ body {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+@media (max-width: 992px) {
+  .sh-dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
