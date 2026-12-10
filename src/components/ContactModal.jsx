@@ -2,53 +2,100 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, RefreshCw } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import useDialogAccessibility from '../hooks/useDialogAccessibility';
 
 const iconBase = { strokeWidth: 2.5, 'aria-hidden': true };
+const REQUEST_TIMEOUT_MS = 15000;
 
-// ⚠️ Mova estas credenciais para variáveis de ambiente (.env):
-// VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY
+// The EmailJS public key is intended for browser use. Keep the service/template
+// configurable at build time so deployments can rotate them without code edits.
 const EMAILJS_SERVICE = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_2agyezv';
 const EMAILJS_TEMPLATE = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_keoux04';
 const EMAILJS_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '-7mi-fOFqFgasG8qS';
 
-/**
- * Modal de contato compartilhado por luxjson, Blog e BlogPost.
- * Antes havia 3 cópias idênticas com ícones diferentes.
- *
- * Props:
- *  - isOpen / onClose
- *  - t / language
- */
 export default function ContactModal({ isOpen, onClose, t }) {
   const form = useRef();
+  const dialogRef = useRef(null);
   const [statusKey, setStatusKey] = useState('');
   const timeoutRef = useRef(null);
+  const requestTimeoutRef = useRef(null);
+  const requestIdRef = useRef(0);
   const sendingRef = useRef(false);
 
-  useEffect(() => () => {
+  const closeModal = () => {
+    requestIdRef.current += 1;
+    sendingRef.current = false;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+    timeoutRef.current = null;
+    requestTimeoutRef.current = null;
+    setStatusKey('');
+    onClose();
+  };
+
+  useDialogAccessibility({ isOpen, dialogRef, onClose: closeModal });
+
+  useEffect(() => () => {
+    requestIdRef.current += 1;
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
   }, []);
 
-  const sendEmail = (e) => {
-    e.preventDefault();
-    if (sendingRef.current || !form.current) return;
-    sendingRef.current = true;
+  useEffect(() => {
+    if (isOpen) return;
+
+    // Cleanup only: all user-facing close actions go through closeModal so the
+    // request and visible status are reset before the parent closes the dialog.
+    requestIdRef.current += 1;
+    sendingRef.current = false;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+    timeoutRef.current = null;
+    requestTimeoutRef.current = null;
+  }, [isOpen]);
+
+  const sendEmail = (event) => {
+    event.preventDefault();
+    if (sendingRef.current || !form.current) return;
+
+    sendingRef.current = true;
+    const requestId = ++requestIdRef.current;
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+    timeoutRef.current = null;
     setStatusKey('chatSending');
+
+    requestTimeoutRef.current = setTimeout(() => {
+      if (requestIdRef.current !== requestId) return;
+
+      requestIdRef.current += 1;
+      requestTimeoutRef.current = null;
+      sendingRef.current = false;
+      setStatusKey('chatError');
+      timeoutRef.current = setTimeout(() => {
+        setStatusKey('');
+        timeoutRef.current = null;
+      }, 3000);
+    }, REQUEST_TIMEOUT_MS);
 
     emailjs
       .sendForm(EMAILJS_SERVICE, EMAILJS_TEMPLATE, form.current, EMAILJS_KEY)
       .then(() => {
+        if (requestIdRef.current !== requestId) return;
+        if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+        requestTimeoutRef.current = null;
         sendingRef.current = false;
         setStatusKey('chatSent');
         timeoutRef.current = setTimeout(() => {
-          onClose();
-          setStatusKey('');
+          closeModal();
           form.current?.reset();
           timeoutRef.current = null;
         }, 2000);
       })
       .catch(() => {
+        if (requestIdRef.current !== requestId) return;
+        if (requestTimeoutRef.current) clearTimeout(requestTimeoutRef.current);
+        requestTimeoutRef.current = null;
         sendingRef.current = false;
         setStatusKey('chatError');
         timeoutRef.current = setTimeout(() => {
@@ -69,8 +116,9 @@ export default function ContactModal({ isOpen, onClose, t }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
+            onClick={closeModal}
             className="sh-modal-overlay"
+            aria-hidden="true"
           />
           <motion.div
             key="modal"
@@ -79,13 +127,15 @@ export default function ContactModal({ isOpen, onClose, t }) {
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
             className="sh-chat-modal"
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={t('chatTitle')}
           >
             <div className="sh-modal-header">
               <h2>{t('chatTitle')}</h2>
-              <button onClick={onClose} className="sh-close-btn" aria-label={t('close')}>
+              <button onClick={closeModal} className="sh-close-btn" aria-label={t('close')}>
                 <X {...iconBase} size={22} />
               </button>
             </div>
@@ -135,6 +185,9 @@ export default function ContactModal({ isOpen, onClose, t }) {
               </div>
 
               <div className="sh-modal-footer">
+                <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+                  {statusKey ? t(statusKey) : ''}
+                </span>
                 <button type="submit" className="sh-submit-pill" disabled={isBusy}>
                   <span>{statusKey ? t(statusKey) : t('chatSend')}</span>
                   <div className="sh-circle-icon">

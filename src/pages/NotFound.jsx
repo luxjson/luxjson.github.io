@@ -3,11 +3,13 @@ import { ArrowLeft } from 'lucide-react';
 import useCursor from '../hooks/useCursor';
 import useThemeLang from '../hooks/useThemeLang';
 import renderMixedText from '../utils/renderMixedText';
+import { createT } from '../utils/translations';
 import '../assets/styles/blog.css';
 
 export default function NotFound() {
   const navigate = useNavigate();
-  useThemeLang();
+  const { language } = useThemeLang();
+  const t = createT(language);
   useCursor();
 
   return (
@@ -32,14 +34,14 @@ export default function NotFound() {
                 className="sh-hero-sub"
                 style={{ fontSize: 'clamp(18px, 3vw, 36px)', textAlign: 'center' }}
               >
-                Page Not Found
+                {t('notFound')}
               </p>
               <button
                 onClick={() => navigate('/')}
                 className="sh-chat-btn"
                 style={{ marginTop: 40, border: 'none', cursor: 'pointer' }}
               >
-                <span>Back to Home</span>
+                <span>{t('goHome')}</span>
                 <div className="sh-circle-icon">
                   <ArrowLeft style={{ color: '#fff' }} size={18} />
                 </div>

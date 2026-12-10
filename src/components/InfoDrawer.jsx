@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
+import useDialogAccessibility from '../hooks/useDialogAccessibility';
 
 const iconBase = { strokeWidth: 2.5, 'aria-hidden': true };
 
@@ -14,6 +16,8 @@ const iconBase = { strokeWidth: 2.5, 'aria-hidden': true };
  *  - user (dados do GitHub)
  */
 export default function InfoDrawer({ isOpen, onClose, t, user }) {
+  const dialogRef = useRef(null);
+  useDialogAccessibility({ isOpen, dialogRef, onClose });
   return (
     <AnimatePresence>
       {isOpen && (
@@ -33,6 +37,8 @@ export default function InfoDrawer({ isOpen, onClose, t, user }) {
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
             className="sh-info-drawer-simple"
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={t('infoTitle')}
