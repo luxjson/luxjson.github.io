@@ -13,6 +13,7 @@ import {
 import useCursor from '../../hooks/useCursor';
 import useThemeLang from '../../hooks/useThemeLang';
 import '../../assets/styles/admin.css';
+import '../../assets/styles/luxjson.css';
 
 const iconBase = { strokeWidth: 2.5, size: 20, 'aria-hidden': true };
 
