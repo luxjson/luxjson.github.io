@@ -1,30 +1,57 @@
 :root {
-  --sh-bg-primary: var(--bg-primary, #ffffff);
-  --sh-bg-secondary: var(--bg-card-2, #c5ddf7);
-  --sh-border: var(--border-color, #333333);
-  --sh-accent: var(--text-primary, #0127c1);
-  --sh-text-primary: var(--text-primary, #0127c1);
-  --sh-text-secondary: var(--text-secondary, #70a5ff);
+  --bg-primary: #101116;
+  --bg-card: #ffffff;
+  --bg-button: #2a3038;
+  --text-primary: #004cff;
+  --text-secondary: #b9c3ff;
+  --close-btn: #0f2fbc;
+  --close-btn-text: #fff;
+  --border-color: #2a3448;
+  --shadow: rgba(255,255,255,0.05);
+  --footer-bg-text: #1b224d;
+  --sh-bg-primary: var(--bg-primary, #101116);
+  --sh-bg-secondary: var(--bg-card-2, #1c1e24);
+  --sh-border: var(--border-color, #2a3448);
+  --sh-accent: var(--text-primary, #3366ff);
+  --sh-text-primary: var(--text-primary, #ffffff);
+  --sh-text-secondary: var(--text-secondary, #b9c3ff);
   --sh-danger: #ff4d4d;
   --sh-success: #22c55e;
   --sh-warning: #f59e0b;
   --sh-info: #3b82f6;
   --sh-radius: 12px;
   --sh-radius-lg: 24px;
-  --sh-shadow: var(--shadow, rgba(0, 0, 0, 0.08));
+  --sh-shadow: var(--shadow, rgba(0, 0, 0, 0.32));
 }
 
-.sh-login-page *,
+@font-face {
+  font-family: 'Asgard';
+  src: url('../fonts/BOLD.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'fix';
+  src: url('../fonts/Poppins-Medium.ttf') format('truetype');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: auto;
+  font-weight: normal;
+  font-family: 'Asgard', sans-serif;
+}
+
 html { scroll-behavior: smooth; }
 
-.sh-admin-layout {
+body {
   background-color: var(--sh-bg-primary);
   color: var(--sh-text-primary);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-.sh-admin-layout ::selection {
+::selection {
   background: var(--sh-accent);
   color: var(--sh-text-primary);
 }
