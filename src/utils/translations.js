@@ -95,7 +95,7 @@ export const translations = {
 
     // Android application page
     androidTag: 'APLICATIVO ANDROID',
-    androidTitle: 'LUXJSON NO ANDROID',
+    androidTitle: 'luxjson no Android',
     androidSubtitle: 'Projetos, blog e comunidade em um só lugar, com uma experiência nativa.',
     androidDownload: 'ACOMPANHAR NO GITHUB',
     androidFeaturesTitle: 'FEITO PARA A EXPERIÊNCIA MÓVEL',
@@ -214,7 +214,7 @@ export const translations = {
 
     // Android application page
     androidTag: 'ANDROID APPLICATION',
-    androidTitle: 'LUXJSON ON ANDROID',
+    androidTitle: 'luxjson on Android',
     androidSubtitle: 'Projects, blog and community in one place, in a native mobile experience.',
     androidDownload: 'FOLLOW ON GITHUB',
     androidFeaturesTitle: 'BUILT FOR THE MOBILE EXPERIENCE',
