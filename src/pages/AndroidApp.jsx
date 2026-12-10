@@ -23,7 +23,7 @@ import { API_BASE_URL } from '../services/api';
 import '../assets/styles/luxjson.css';
 
 const iconBase = { strokeWidth: 2.2, 'aria-hidden': true };
-const RELEASES_URL = 'https://github.com/luxjson/luxjson-app/releases/latest';
+const APP_REPOSITORY_URL = 'https://github.com/luxjson/luxjson-app';
 
 const featureItems = [
   { icon: Smartphone, title: 'androidFeatureNative', description: 'androidFeatureNativeDesc' },
@@ -157,7 +157,7 @@ export default function AndroidApp() {
                 {t('androidSubtitle')}
               </motion.p>
               <motion.a
-                href={RELEASES_URL}
+                href={APP_REPOSITORY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="sh-modal-btn-primary sh-banner-btn sh-android-inline-action"
@@ -274,7 +274,7 @@ export default function AndroidApp() {
               <h2 className="sh-banner-title">{t('androidDownloadTitle')}</h2>
               <p className="sh-banner-desc">{t('androidDownloadDesc')}</p>
               <a
-                href={RELEASES_URL}
+                href={APP_REPOSITORY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="sh-modal-btn-primary sh-banner-btn"

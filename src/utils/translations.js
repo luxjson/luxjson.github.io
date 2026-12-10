@@ -97,7 +97,7 @@ export const translations = {
     androidTag: 'APLICATIVO ANDROID',
     androidTitle: 'LUXJSON NO ANDROID',
     androidSubtitle: 'Projetos, blog e comunidade em um só lugar, com uma experiência nativa.',
-    androidDownload: 'BAIXAR PARA ANDROID',
+    androidDownload: 'ACOMPANHAR NO GITHUB',
     androidFeaturesTitle: 'FEITO PARA A EXPERIÊNCIA MÓVEL',
     androidFeaturesDesc: 'Acesse o ecossistema luxjson em uma interface nativa, mantendo os mesmos serviços e a identidade visual.',
     androidFeatureNative: 'Experiência nativa',
@@ -117,9 +117,9 @@ export const translations = {
     androidCommunityRetry: 'Tentar novamente',
     androidCommunityAuthor: 'Membro da comunidade',
     androidLikes: 'curtidas',
-    androidDownloadTitle: 'PRONTO PARA LEVAR O LUXJSON COM VOCÊ?',
-    androidDownloadDesc: 'Baixe o APK mais recente no repositório oficial do aplicativo.',
-    androidDownloadLatest: 'ABRIR DOWNLOADS',
+    androidDownloadTitle: 'APLICATIVO ANDROID EM VALIDAÇÃO',
+    androidDownloadDesc: 'A versão nativa está em validação. Acompanhe o progresso e as próximas versões no repositório oficial.',
+    androidDownloadLatest: 'ABRIR REPOSITÓRIO',
   },
 
   en: {
@@ -216,7 +216,7 @@ export const translations = {
     androidTag: 'ANDROID APPLICATION',
     androidTitle: 'LUXJSON ON ANDROID',
     androidSubtitle: 'Projects, blog and community in one place, in a native mobile experience.',
-    androidDownload: 'GET THE ANDROID APP',
+    androidDownload: 'FOLLOW ON GITHUB',
     androidFeaturesTitle: 'BUILT FOR THE MOBILE EXPERIENCE',
     androidFeaturesDesc: 'Access the luxjson ecosystem through a native interface while keeping the same services and visual identity.',
     androidFeatureNative: 'Native experience',
@@ -236,9 +236,9 @@ export const translations = {
     androidCommunityRetry: 'Try again',
     androidCommunityAuthor: 'Community member',
     androidLikes: 'likes',
-    androidDownloadTitle: 'READY TO TAKE LUXJSON WITH YOU?',
-    androidDownloadDesc: 'Get the latest APK from the app’s official repository.',
-    androidDownloadLatest: 'OPEN DOWNLOADS',
+    androidDownloadTitle: 'ANDROID APP UNDER VALIDATION',
+    androidDownloadDesc: 'The native version is still being validated. Follow progress and upcoming releases in the official repository.',
+    androidDownloadLatest: 'OPEN REPOSITORY',
   },
 };
 
